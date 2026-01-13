@@ -11,9 +11,17 @@
     "ios": {
       "supportsTablet": true
     },
+    "assetBundlePatterns": [
+      "assets/fonts/*"
+    ],
+    "splash": {
+      "image": "./assets/images/splash-screen-image.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "foregroundImage": "./assets/images/splash-screen-image.png",
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true
@@ -28,12 +36,18 @@
       [
         "expo-splash-screen",
         {
-          "image": "./assets/images/splash-icon.png",
-          "imageWidth": 200,
+          "backgroundColor": "white",
           "resizeMode": "contain",
-          "backgroundColor": "#ffffff"
+          "image": "./assets/images/splash-screen-image.png",
+          "dark": {
+            "image": "./assets/images/splash-screen-image.png",
+            "backgroundColor": "white"
+          },
+          "imageWidth": 200
         }
-      ]
+      ],
+      "expo-font",
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true

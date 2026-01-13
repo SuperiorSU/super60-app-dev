@@ -1,75 +1,133 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import {
+  Platform,
+  StyleSheet,
+  Text,
+  View,
+  FlatList,
+  TouchableOpacity,
+  ScrollView,
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
-import { HelloWave } from '@/components/HelloWave';
-import ParallaxScrollView from '@/components/ParallaxScrollView';
-import { ThemedText } from '@/components/ThemedText';
-import { ThemedView } from '@/components/ThemedView';
+import { useFonts } from "expo-font";
+
+import Header from "../../components/globals/Header";
+import SearchBar from "../../components/globals/SearchBar";
+import PageHeader from "../../components/globals/PageHeader";
+import IconCard from "../../components/globals/IconCard";
+import { iconData } from "../../assets/dataset/iconDataset";
+import { courseData } from "../../assets/dataset/courseData";
+import Card from "../../components/globals/Card";
+
 
 export default function HomeScreen() {
+ 
+  const [loaded] = useFonts({
+    AsgardWide_B: require("../../assets/fonts/AsgardTrial-WideBold.ttf"),
+    "Inter-Bold": require("../../assets/fonts/Inter_18pt-Bold.ttf"),
+  });
+  if (!loaded) {
+    return <Text>Font is loading...</Text>;
+  }
+
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+    <SafeAreaView style={indexStyles.mainContainer}>
+      <View style={{ flex: 1 }}>
+        <Header />
+        <ScrollView>
+          <SearchBar />
+          <PageHeader heading="Categories" link="explore" />
+          <FlatList
+          nestedScrollEnabled
+            style={{ maxHeight: 60, marginBottom: 12, paddingLeft: 8 }}
+            data={[
+              { btnName: "Design" },
+              { btnName: "Code" },
+              { btnName: "Marketing" },
+              { btnName: "Business" },
+              { btnName: "Music" },
+              { btnName: "Photography" },
+            ]}
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            renderItem={({ item, index }) => {
+              return (
+                <TouchableOpacity
+                  style={{
+                    padding: 12,
+                    margin: 4,
+                    height: 45,
+                    borderRadius: 20,
+                    backgroundColor: index === 0 ? "#781cdaff" : "white",
+                    borderColor: "#000",
+                    flex: 1,
+                    borderWidth: 1,
+                    justifyContent: "center",
+                    alignItems: "center",
+                  }}
+                >
+                  <Text style={{ color: index === 0 ? "white" : "black" }}>
+                    {item.btnName}
+                  </Text>
+                </TouchableOpacity>
+              );
+            }}
+          />
+          <Text style={{textAlign:"center", fontSize:34, color:'black'}}></Text>
+
+          <PageHeader heading="Trending Courses" link="explore" />
+          <FlatList
+            data={iconData}
+            showsHorizontalScrollIndicator={false}
+            style={{ height: 95 }}
+            nestedScrollEnabled
+            horizontal
+            renderItem={({ item, index }) => {
+              return <IconCard>{item.icon}</IconCard>;
+            }}
+          />
+          <PageHeader heading="Featured Courses" link="explore" />
+
+          <FlatList
+            data={courseData}
+            numColumns={2}
+            nestedScrollEnabled
+            renderItem={({ item, index }) => {
+              return (
+                <Card key={index} name={item.courseName} price={item.price}>
+                  {item.icon}
+                </Card>
+              );
+            }}
+          />
+        </ScrollView>
+      </View>
+    </SafeAreaView>
   );
 }
 
-const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+const indexStyles = StyleSheet.create({
+  mainContainer: {
+    flex: 1,
+    textAlign: "center",
+    backgroundColor: "#f7f7f7ff",
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  headingText: {
+    color: "black",
+    fontSize: 20,
+    fontWeight: "bold",
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  box: {
+    width: 100,
+    height: 100,
+    backgroundColor: "red",
+  },
+  image: {
+    flex: 1,
+    width: 200,
+    height: 100,
+
+    margin: "auto",
+    backgroundColor: "#0553",
   },
 });
